@@ -1,0 +1,3 @@
+# Place at /etc/sudoers.d/suricata-logs on the Suricata sensor node (dc1)
+# Grants non-interactive read-only access to eve.json without TTY prompts
+<LAB_USER> ALL=(ALL) NOPASSWD: /usr/bin/cat /var/log/suricata/eve.json, /usr/bin/grep * /var/log/suricata/eve.json, /usr/bin/jq * /var/log/suricata/eve.json
