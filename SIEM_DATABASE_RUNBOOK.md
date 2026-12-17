@@ -120,3 +120,7 @@ sudo mariadb -e "SELECT event_time, username, client_ip, device_type, endpoint, 
   - Ingests strictly authorized public records (`https://api.fbi.gov/wanted/v1/list?poster_classification=missing`); zero restricted CJIS/NCIC/LEADS data.
   - Composite deduplication (`UNIQUE KEY uk_agency_case (source_agency, external_case_id)`) + automated lifecycle purge (`DELETE ... WHERE last_verified_at < sync_ts`) removes resolved cases promptly.
   - Protected by `@login_required()` RBAC, parameterized SQL, `markupsafe.escape` XSS sanitization, and `log_audit()` SIEM telemetry on `/missing-persons`.
+- **Automated Daily Lifecycle Sync (`systemd` Timer):**
+  - Service & Timer: `/etc/systemd/system/missing-persons-sync.service` + `missing-persons-sync.timer` (`OnCalendar=daily`, `RandomizedDelaySec=15m`, `Persistent=true`).
+  - Manual sync trigger: `sudo systemctl start missing-persons-sync.service`
+  - Check timer schedule: `systemctl list-timers missing-persons-sync.timer`
