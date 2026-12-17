@@ -8,7 +8,7 @@
 ## Completed Milestones (Sprints 1–6)
 - [x] **Sprint 1 — Multi-City Crime Data Lake:** Normalized 1.09M+ public records across 5 U.S. jurisdictions into MariaDB (`national_crime_lake`) with composite deduplication.
 - [x] **Sprint 2 — RBAC Portal & Audit Telemetry:** Built Python/Flask query portal with `admin`/`analyst` RBAC, parameterized SQL, and MariaDB `access_audit_log`.
-- [x] **Sprint 3 — Zero-Trust Mesh & SIEM Pipeline:** Deployed Tailscale WireGuard access (`100.110.124.79`) and UDP/5514 JSON log streaming to Raspberry Pi SIEM (`dc1` / `192.168.50.10`).
+- [x] **Sprint 3 — Zero-Trust Mesh & SIEM Pipeline:** Deployed Tailscale WireGuard access (`100.x.x.x`) and UDP/5514 JSON log streaming to Raspberry Pi SIEM (`dc1` / `192.168.50.10`).
 - [x] **Sprint 4 — Automated SOAR Containment:** Built forced-command SSH (`id_ed25519_soar`) + `soar-block-ip` active response (`UFW` block on `TCP/5050`) with strict IPv4 validation and safety allowlists.
 - [x] **Sprint 5 — Windows AD Telemetry, Bridge Quarantine & 15m TTL Recovery:** Streamed Windows Security Event IDs (`4625`, `4720`, `4728`) from `WIN2K22-SRV` (`10.10.10.75`), added `LIBVIRT_FWI` VM quarantine, and implemented 15-minute (`900s`) self-healing TTL auto-unblocking.
 - [x] **Sprint 6 — Linux Host-Based Intrusion & Privilege Escalation Detection (`journald` -> `dc1`):** Deployed `linux-auth-forwarder.service` on Debian Trixie streaming `sudo`/`sshd` events over UDP/5514 to `siem_detector.py` (`SUDO_PRIV_ESCALATION` HIGH alert + `SSH_BRUTE_FORCE` CRITICAL auto-containment).
